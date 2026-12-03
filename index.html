@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBS BoostUp · 스터디</title>
+<meta name="description" content="IBS BoostUp 스터디 — 함께 꾸준히, 더 높이.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --bg: #0b0d14;
+    --card: rgba(255,255,255,.04);
+    --line: rgba(255,255,255,.09);
+    --text: #e8eaf2;
+    --muted: #9aa0b4;
+    --a: #7c5cff;
+    --b: #22d3ee;
+    --grad: linear-gradient(135deg, var(--a), var(--b));
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Pretendard, -apple-system, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  body::before, body::after {
+    content: ""; position: fixed; z-index: -1; border-radius: 50%;
+    filter: blur(120px); opacity: .35; pointer-events: none;
+  }
+  body::before { width: 520px; height: 520px; background: var(--a); top: -160px; left: -140px; }
+  body::after  { width: 460px; height: 460px; background: var(--b); bottom: -180px; right: -120px; opacity: .2; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding-inline: 24px; }
+
+  /* nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(14px); background: rgba(11,13,20,.6);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; }
+  .logo span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  nav ul { display: flex; gap: 28px; list-style: none; font-size: .95rem; color: var(--muted); }
+  nav ul a:hover { color: var(--text); }
+
+  /* hero */
+  .hero { padding-block: 120px 100px; text-align: center; }
+  .badge {
+    display: inline-block; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card);
+    font-size: .85rem; color: var(--muted); margin-bottom: 28px;
+  }
+  .badge b { color: var(--b); }
+  h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.1; }
+  h1 .g { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { margin: 24px auto 40px; max-width: 560px; color: var(--muted); font-size: 1.1rem; }
+  .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    padding: 13px 26px; border-radius: 12px; font-weight: 600;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn.primary { background: var(--grad); color: #fff; box-shadow: 0 8px 30px rgba(124,92,255,.35); }
+  .btn.ghost { border: 1px solid var(--line); background: var(--card); }
+  .btn:hover { transform: translateY(-2px); }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 640px; margin: 72px auto 0; }
+  .stat { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+  .stat b { display: block; font-size: 1.8rem; font-weight: 800; }
+  .stat span { color: var(--muted); font-size: .9rem; }
+
+  /* sections */
+  section { padding-block: 90px; }
+  .eyebrow { color: var(--b); font-weight: 700; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; letter-spacing: -.03em; margin: 8px 0 40px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+  .card {
+    padding: 28px; border: 1px solid var(--line); border-radius: 20px; background: var(--card);
+    transition: transform .25s, border-color .25s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: rgba(124,92,255,.5); }
+  .card .ic { font-size: 1.8rem; margin-bottom: 14px; }
+  .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: .95rem; }
+
+  /* books */
+  .book { border: 1px solid var(--line); border-radius: 24px; background: var(--card); padding: 28px; }
+  .book-head { display: flex; gap: 28px; align-items: center; margin-bottom: 28px; }
+  .cover {
+    flex: none; width: 120px; height: 160px; border-radius: 10px 16px 16px 10px;
+    object-fit: cover; background: var(--grad);
+    box-shadow: 0 18px 40px rgba(124,92,255,.35);
+  }
+  .book-info { flex: 1; }
+  .tag { display: inline-block; font-size: .75rem; font-weight: 700; color: var(--b); border: 1px solid rgba(34,211,238,.4); padding: 2px 10px; border-radius: 999px; }
+  .book-info h3 { font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; margin: 6px 0 2px; }
+  .book-info p { color: var(--muted); font-size: .92rem; }
+  .presenter { margin-top: 10px; font-size: .92rem; color: var(--muted); }
+  .presenter b { color: var(--text); }
+  .progress { height: 8px; border-radius: 999px; background: rgba(255,255,255,.08); margin-top: 16px; overflow: hidden; }
+  .progress .bar { height: 100%; width: 0; background: var(--grad); border-radius: inherit; transition: width 1s; }
+  .pct { margin-top: 6px; font-size: .82rem; color: var(--muted); }
+  .chapters { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); grid-auto-rows: 1fr; gap: 10px; }
+  .ch {
+    display: flex; align-items: center; gap: 14px; padding: 14px 18px;
+    border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.02); font-size: .95rem;
+  }
+  .ch .no { font-weight: 800; font-size: .85rem; color: var(--muted); min-width: 22px; }
+  .ch .date { margin-left: auto; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+  .ch.done { border-color: rgba(124,92,255,.45); }
+  .ch.done .no { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ch.done .date::before { content: "✓ "; color: var(--b); }
+
+  /* members */
+  .member { text-align: center; }
+  .avatar {
+    width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 14px;
+    padding: 3px; background: var(--grad);
+  }
+  .avatar img { width: 100%; height: 100%; border-radius: 50%; display: block; background: var(--bg); }
+  .member .role { color: var(--muted); font-size: .88rem; }
+  .member .gh { display: inline-block; margin-top: 10px; font-size: .85rem; color: var(--b); }
+
+  /* rules */
+  .rules { list-style: none; display: grid; gap: 12px; counter-reset: r; }
+  .rules li {
+    counter-increment: r; display: flex; gap: 16px; align-items: center;
+    padding: 18px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--card);
+  }
+  .rules li::before {
+    content: counter(r, decimal-leading-zero); font-weight: 800;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  footer { padding: 40px 0 60px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: .9rem; }
+
+  /* reveal on scroll */
+  .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+  .js .reveal.on { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  @media (max-width: 640px) {
+    nav ul { display: none; }
+    .stats { grid-template-columns: 1fr; }
+    .book-head { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">IBS <span>BoostUp</span></a>
+    <ul>
+      <li><a href="#about">소개</a></li>
+      <li><a href="#books">책 & 세미나</a></li>
+      <li><a href="#members">멤버</a></li>
+      <li><a href="#rules">규칙</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="badge">📖 지금 읽는 책 · <b>핸즈온 LLM</b></div>
+  <h1>한 챕터씩,<br><span class="g">함께 BoostUp</span></h1>
+  <p>각자 고른 책을 읽고, 챕터마다 한 명이 세미나를 엽니다. 같은 책도, 다른 책도 좋아요.</p>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/IBS-BoostUp" target="_blank" rel="noopener">GitHub 바로가기</a>
+    <a class="btn ghost" href="#books">세미나 일정 보기</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>∞</b><span>무기한 진행</span></div>
+    <div class="stat"><b>3명</b><span>스터디원</span></div>
+    <div class="stat"><b>1챕터 · 1명</b><span>세미나 방식</span></div>
+  </div>
+</header>
+
+<section id="about" class="wrap reveal">
+  <div class="eyebrow">About</div>
+  <h2>이렇게 공부해요</h2>
+  <div class="grid">
+    <div class="card"><div class="ic">📚</div><h3>책은 각자 자유롭게</h3><p>읽고 싶은 책을 각자 고릅니다. 같은 책을 함께 읽어도, 다른 책을 읽어도 좋아요.</p></div>
+    <div class="card"><div class="ic">🎤</div><h3>1챕터 1세미나</h3><p>한 챕터를 한 명이 맡아 정리하고 세미나로 발표합니다.</p></div>
+    <div class="card"><div class="ic">🧑‍🏫</div><h3>책별 발표자</h3><p>책마다 발표자를 한 명씩 정해 해당 책의 세미나를 이끕니다.</p></div>
+    <div class="card"><div class="ic">♾️</div><h3>끝없이 꾸준히</h3><p>기간 제한 없이, 한 권이 끝나면 다음 책으로 이어갑니다.</p></div>
+  </div>
+</section>
+
+<section id="books" class="wrap reveal">
+  <div class="eyebrow">Books & Seminars</div>
+  <h2>지금 읽는 책</h2>
+  <!-- 책이 늘어나면 <div class="book">...</div> 블록을 통째로 복사하세요.
+       세미나를 마친 챕터는 class="ch done" 으로 바꾸면 진행률이 자동 계산됩니다. -->
+  <div class="book">
+    <div class="book-head">
+      <img class="cover" src="https://tensorflow.blog/wp-content/uploads/2024/12/eb8ba4ec9ab4eba19ceb939c.jpeg?w=640" alt="핸즈온 LLM 표지">
+      <div class="book-info">
+        <div class="tag">진행 중</div>
+        <h3>핸즈온 LLM</h3>
+        <p>제이 알아마르, 마르턴 흐루텐도르스트 · 한빛미디어</p>
+        <div class="presenter">🎤 세미나 발표자 · <b>이름</b></div>
+        <div class="progress"><div class="bar"></div></div>
+        <div class="pct"></div>
+      </div>
+    </div>
+    <ol class="chapters">
+      <li class="ch"><span class="no">01</span>대규모 언어 모델 소개<span class="date">일정 미정</span></li>
+      <li class="ch"><span class="no">02</span>토큰과 임베딩<span class="date">일정 미정</span></li>
+      <li class="ch"><span class="no">03</span>LLM 내부 살펴보기<span class="date">일정 미정</span></li>
+      <li class="ch"><span class="no">04</span>텍스트 분류<span class="date">일정 미정</span></li>
+      <li class="ch"><span class="no">05</span>텍스트 클러스터링과 토픽 모델링<span class="date">일정 미정</span></li>
+      <li class="ch"><span class="no">06</span>프롬프트 엔지니어링<span class="date">일정 미정</span></li>
+      <li class="ch"><span class="no">07</span>고급 텍스트 생성 기법과 도구<span class="date">일정 미정</span></li>
+      <li class="ch"><span class="no">08</span>시맨틱 검색과 RAG<span class="date">일정 미정</span></li>
+      <li class="ch"><span class="no">09</span>멀티모달 LLM<span class="date">일정 미정</span></li>
+      <li class="ch"><span class="no">10</span>텍스트 임베딩 모델 만들기<span class="date">일정 미정</span></li>
+      <li class="ch"><span class="no">11</span>분류를 위한 표현 모델 미세 튜닝<span class="date">일정 미정</span></li>
+      <li class="ch"><span class="no">12</span>생성 모델 미세 튜닝<span class="date">일정 미정</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="members" class="wrap reveal">
+  <div class="eyebrow">Members</div>
+  <h2>함께하는 사람들</h2>
+  <!-- github.com/<아이디>.png 로 프로필 사진이 자동으로 뜹니다 -->
+  <div class="grid">
+    <div class="card member">
+      <div class="avatar"><img src="https://github.com/parkjunsu3321.png" alt="parkjunsu3321 프로필"></div>
+      <h3>박준수</h3><div class="role">📖 핸즈온 LLM</div>
+      <a class="gh" href="https://github.com/parkjunsu3321" target="_blank" rel="noopener">@parkjunsu3321</a>
+    </div>
+    <div class="card member">
+      <div class="avatar"><img src="https://github.com/sjs9668.png" alt="sjs9668 프로필"></div>
+      <h3>송준섭</h3><div class="role">📖 핸즈온 LLM</div>
+      <a class="gh" href="https://github.com/sjs9668" target="_blank" rel="noopener">@sjs9668</a>
+    </div>
+    <div class="card member">
+      <div class="avatar"><img src="https://github.com/RyuJae-kyung.png" alt="RyuJae-kyung 프로필"></div>
+      <h3>류재경</h3><div class="role">📖 핸즈온 LLM</div>
+      <a class="gh" href="https://github.com/RyuJae-kyung" target="_blank" rel="noopener">@RyuJae-kyung</a>
+    </div>
+  </div>
+</section>
+
+<section id="rules" class="wrap reveal">
+  <div class="eyebrow">Rules</div>
+  <h2>스터디 규칙</h2>
+  <ol class="rules">
+    <li>책은 각자 자유롭게 고르고, 같은 책이든 다른 책이든 상관없습니다.</li>
+    <li>책마다 세미나 발표자를 한 명씩 정합니다.</li>
+    <li>세미나는 한 번에 한 챕터, 발표자 한 명이 진행합니다.</li>
+    <li>발표 자료와 정리 내용은 GitHub에 남겨 함께 봅니다.</li>
+    <li>모르는 건 부끄러운 게 아니라 질문할 기회입니다.</li>
+  </ol>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 IBS BoostUp · Made with 💜 on GitHub Pages</div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('on')), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  document.querySelectorAll('.book').forEach(b => {
+    const all = b.querySelectorAll('.ch').length, done = b.querySelectorAll('.ch.done').length;
+    b.querySelector('.bar').style.width = (all ? done / all * 100 : 0) + '%';
+    b.querySelector('.pct').textContent = `${done} / ${all} 챕터 완료`;
+  });
+</script>
+</body>
+</html>
