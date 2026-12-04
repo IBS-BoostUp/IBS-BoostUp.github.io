@@ -63,6 +63,7 @@
   .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
   .btn {
     padding: 13px 26px; border-radius: 12px; font-weight: 600;
+    min-width: 180px; text-align: center; border: 1px solid transparent; /* 세 버튼 같은 크기 */
     transition: transform .2s, box-shadow .2s;
   }
   .btn.primary { background: var(--grad); color: #fff; box-shadow: 0 8px 30px rgba(124,92,255,.35); }
@@ -88,6 +89,8 @@
   .card .ic { font-size: 1.8rem; margin-bottom: 14px; }
   .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
   .card p { color: var(--muted); font-size: .95rem; }
+  .card.soon { border-style: dashed; }
+  .grid.projects { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
 
   /* books */
   /* slider: 책을 가로로 늘어놓고 트랙을 옆으로 민다 (flex stretch → 모든 책 같은 높이) */
@@ -174,6 +177,7 @@
     <ul>
       <li><a href="#about">소개</a></li>
       <li><a href="#books">책 & 세미나</a></li>
+      <li><a href="#projects">프로젝트</a></li>
       <li><a href="#members">멤버</a></li>
       <li><a href="#rules">규칙</a></li>
     </ul>
@@ -187,6 +191,7 @@
   <div class="btns">
     <a class="btn primary" href="https://github.com/IBS-BoostUp" target="_blank" rel="noopener">GitHub 바로가기</a>
     <a class="btn ghost" href="#books">세미나 일정 보기</a>
+    <a class="btn ghost" href="#projects">프로젝트 보기</a>
   </div>
   <div class="stats">
     <div class="stat"><b>∞</b><span>무기한 진행</span></div>
@@ -275,6 +280,18 @@
   </div>
   </div></div>
   <div class="dots"></div>
+</section>
+
+<section id="projects" class="wrap reveal">
+  <div class="eyebrow">Projects</div>
+  <h2>함께 만드는 프로젝트</h2>
+  <!-- 프로젝트가 생기면 아래 형식으로 카드를 추가하세요.
+       <a class="card" href="https://github.com/IBS-BoostUp/저장소" target="_blank" rel="noopener">
+         <div class="ic">🚀</div><h3>프로젝트 이름</h3><p>한 줄 설명</p>
+       </a> -->
+  <div class="grid projects">
+    <div class="card soon"><div class="ic">🛠️</div><h3>추후 진행 예정</h3><p>스터디에서 배운 내용으로 만들 프로젝트를 준비하고 있어요.</p></div>
+  </div>
 </section>
 
 <section id="members" class="wrap reveal">
