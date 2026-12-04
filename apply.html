@@ -96,9 +96,10 @@
 </main>
 
 <script>
-  // FormSubmit(formsubmit.co)이 신청 내용을 이 주소로 메일로 보내 준다.
-  // 첫 신청 때 이 주소로 확인 메일이 오고, 그걸 눌러야 이후 신청이 전달된다.
-  const TO = 'ibsboostup@gmail.com';
+  // FormSubmit(formsubmit.co)이 신청 내용을 ibsboostup@gmail.com 으로 메일로 보내 준다.
+  // 주소를 페이지에 드러내지 않으려고 FormSubmit 이 활성화 메일로 준 별칭을 쓴다.
+  // 받는 주소를 바꾸려면 여기에 새 주소를 넣고, 그 주소로 오는 활성화 메일을 다시 눌러야 한다.
+  const TO = 'c88bed0da682f63ffc462fd2d0ab8827';
   const form = document.getElementById('apply'), note = form.querySelector('.note'), btn = form.querySelector('button');
   form.addEventListener('submit', async e => {
     e.preventDefault();
