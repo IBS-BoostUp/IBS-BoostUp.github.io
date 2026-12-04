@@ -51,7 +51,8 @@
   }
   button:hover { transform: translateY(-2px); }
   button:disabled { opacity: .6; cursor: wait; transform: none; }
-  .note { color: var(--muted); font-size: .85rem; text-align: center; }
+  /* 메시지가 나타날 때 폼이 늘어나지 않게 두 줄 자리를 미리 잡아 둔다 */
+  .note { color: var(--muted); font-size: .85rem; text-align: center; min-height: 2.8em; }
 </style>
 </head>
 <body>
@@ -70,6 +71,10 @@
 
   <form id="apply">
     <label>이름 <input name="이름" required autocomplete="name"></label>
+    <!-- name="email" 이면 FormSubmit이 받은 메일의 '답장' 주소로 써 준다 -->
+    <label>이메일 <small>연락받을 주소예요</small>
+      <input type="email" name="email" required autocomplete="email" placeholder="예: name@example.com">
+    </label>
     <label>GitHub 아이디 <small>프로필 사진과 멤버 카드에 쓰여요</small>
       <input name="GitHub" required placeholder="예: octocat" autocomplete="username">
     </label>
@@ -93,7 +98,7 @@
 <script>
   // FormSubmit(formsubmit.co)이 신청 내용을 이 주소로 메일로 보내 준다.
   // 첫 신청 때 이 주소로 확인 메일이 오고, 그걸 눌러야 이후 신청이 전달된다.
-  const TO = 'arkob3321@gmail.com';
+  const TO = 'ibsboostup@gmail.com';
   const form = document.getElementById('apply'), note = form.querySelector('.note'), btn = form.querySelector('button');
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -112,8 +117,8 @@
       form.reset();
       note.textContent = '신청이 접수됐어요! 곧 연락드릴게요 🙌';
     } catch (err) {
-      // 서버가 알려 준 이유를 같이 보여 줘야 원인을 알 수 있다
-      note.textContent = `전송에 실패했어요. 잠시 후 다시 시도해 주세요.${err.message ? ` (${err.message})` : ''}`;
+      console.error('FormSubmit 실패:', err.message); // 원인은 개발자 도구 콘솔에서 확인
+      note.textContent = '전송에 실패했어요. 잠시 후 다시 시도해 주세요.';
     } finally {
       btn.disabled = false;
     }
