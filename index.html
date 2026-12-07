@@ -150,6 +150,8 @@
     padding: 3px; background: var(--grad);
   }
   .avatar img { width: 100%; height: 100%; border-radius: 50%; display: block; background: var(--bg); }
+  .member { min-width: 0; }
+  .member .role span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .member .role { color: var(--muted); font-size: .88rem; }
   .member .gh { display: inline-block; margin-top: 10px; font-size: .85rem; color: var(--b); }
 
@@ -317,7 +319,9 @@
          <div class="ic">🚀</div><h3>프로젝트 이름</h3><p>한 줄 설명</p>
        </a> -->
   <div class="grid projects">
-    <div class="card soon"><div class="ic">🛠️</div><h3>추후 진행 예정</h3><p>함께 만들 프로젝트를 준비하고 있어요.</p></div>
+    <div class="card"><h3>Unknown Entity</h3><p>2023년 대학교 학술제 제출용으로 Unity로 개발한 게임이에요.</p>
+      <p style="margin-top:6px">👥 참여자 · <b>박준수, 이승훈, 송준섭</b></p>
+      <a href="https://www.youtube.com/watch?v=V2tHALlJXCI" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/V2tHALlJXCI/maxres1.jpg" alt="프로젝트 영상 보기" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-top:14px;display:block"></a></div>
   </div>
 </section>
 
@@ -333,7 +337,7 @@
     </div>
     <div class="card member">
       <div class="avatar"><img src="https://github.com/sjs9668.png" alt="sjs9668 프로필"></div>
-      <h3>송준섭</h3><div class="role">📖 언리얼 엔진 5 게임 AI 개발 가이드<br>🛠️ 프로젝트</div>
+      <h3>송준섭</h3><div class="role"><span title="언리얼 엔진 5 게임 AI 개발 가이드">📖 언리얼 엔진 5 게임 AI 개발 가이드</span><span>🛠️ 프로젝트</span></div>
       <a class="gh" href="https://github.com/sjs9668" target="_blank" rel="noopener">@sjs9668</a>
     </div>
     <div class="card member">
@@ -376,7 +380,7 @@
     b.querySelector('.pct').textContent = `${done} / ${all} 챕터 완료`;
   });
 
-  // book slider: 책을 누르면 다음 책 (마지막 다음은 처음)
+  // book slider: 책의 오른쪽 절반을 누르면 다음 책, 왼쪽 절반은 이전 책 (끝에서는 반대쪽 끝으로)
   const ring = document.querySelector('.ring'), n = ring.children.length;
   let cur = 0;
   const dots = document.querySelector('.dots');
@@ -391,7 +395,10 @@
     ring.style.transform = `translateX(${-cur * 100}%)`;
     [...dots.children].forEach((d, j) => d.classList.toggle('on', j === cur));
   };
-  ring.addEventListener('click', () => go(cur + 1));
+  ring.addEventListener('click', e => {
+    const r = ring.parentElement.getBoundingClientRect();
+    go(cur + (e.clientX < r.left + r.width / 2 ? -1 : 1));
+  });
   document.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft') go(cur - 1);
     if (e.key === 'ArrowRight') go(cur + 1);
