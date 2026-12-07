@@ -150,13 +150,8 @@
     padding: 3px; background: var(--grad);
   }
   .avatar img { width: 100%; height: 100%; border-radius: 50%; display: block; background: var(--bg); }
-  .member { min-width: 0; }
-  .member h3, .member .role span, .member .gh {
-    display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
   .member .role { color: var(--muted); font-size: .88rem; }
-  .member .gh { margin-top: 10px; font-size: .85rem; color: var(--b); }
-  .member:hover .gh { text-decoration: underline; }
+  .member .gh { display: inline-block; margin-top: 10px; font-size: .85rem; color: var(--b); }
 
   /* rules */
   .rules { list-style: none; display: grid; gap: 12px; counter-reset: r; }
@@ -329,28 +324,28 @@
 <section id="members" class="wrap reveal">
   <div class="eyebrow">Members</div>
   <h2>함께하는 사람들</h2>
-  <!-- github.com/<아이디>.png 로 프로필 사진이 자동으로 뜹니다. 카드를 누르면 GitHub 프로필로 이동합니다 -->
+  <!-- github.com/<아이디>.png 로 프로필 사진이 자동으로 뜹니다 -->
   <div class="grid">
-    <a class="card member" href="https://github.com/parkjunsu3321" target="_blank" rel="noopener">
+    <div class="card member">
       <div class="avatar"><img src="https://github.com/parkjunsu3321.png" alt="parkjunsu3321 프로필"></div>
-      <h3 title="박준수">박준수</h3><div class="role"><span title="📖 핸즈온 LLM">📖 핸즈온 LLM</span><span title="🛠️ 프로젝트">🛠️ 프로젝트</span></div>
-      <span class="gh">@parkjunsu3321</span>
-    </a>
-    <a class="card member" href="https://github.com/sjs9668" target="_blank" rel="noopener">
+      <h3>박준수</h3><div class="role">📖 핸즈온 LLM<br>🛠️ 프로젝트</div>
+      <a class="gh" href="https://github.com/parkjunsu3321" target="_blank" rel="noopener">@parkjunsu3321</a>
+    </div>
+    <div class="card member">
       <div class="avatar"><img src="https://github.com/sjs9668.png" alt="sjs9668 프로필"></div>
-      <h3 title="송준섭">송준섭</h3><div class="role"><span title="📖 언리얼 엔진 5 게임 AI 개발 가이드">📖 언리얼 엔진 5 게임 AI 개발 가이드</span><span title="🛠️ 프로젝트">🛠️ 프로젝트</span></div>
-      <span class="gh">@sjs9668</span>
-    </a>
-    <a class="card member" href="https://github.com/RyuJae-kyung" target="_blank" rel="noopener">
+      <h3>송준섭</h3><div class="role">📖 언리얼 엔진 5 게임 AI 개발 가이드<br>🛠️ 프로젝트</div>
+      <a class="gh" href="https://github.com/sjs9668" target="_blank" rel="noopener">@sjs9668</a>
+    </div>
+    <div class="card member">
       <div class="avatar"><img src="https://github.com/RyuJae-kyung.png" alt="RyuJae-kyung 프로필"></div>
-      <h3 title="류재경">류재경</h3><div class="role"><span title="📖 핸즈온 LLM">📖 핸즈온 LLM</span><span title="🛠️ 프로젝트">🛠️ 프로젝트</span></div>
-      <span class="gh">@RyuJae-kyung</span>
-    </a>
-    <a class="card member" href="https://github.com/seunghun-5945" target="_blank" rel="noopener">
+      <h3>류재경</h3><div class="role">📖 핸즈온 LLM<br>🛠️ 프로젝트</div>
+      <a class="gh" href="https://github.com/RyuJae-kyung" target="_blank" rel="noopener">@RyuJae-kyung</a>
+    </div>
+    <div class="card member">
       <div class="avatar"><img src="https://github.com/seunghun-5945.png" alt="seunghun-5945 프로필"></div>
-      <h3 title="이승훈">이승훈</h3><div class="role"><span title="🛠️ 프로젝트">🛠️ 프로젝트</span></div>
-      <span class="gh">@seunghun-5945</span>
-    </a>
+      <h3>이승훈</h3><div class="role">🛠️ 프로젝트</div>
+      <a class="gh" href="https://github.com/seunghun-5945" target="_blank" rel="noopener">@seunghun-5945</a>
+    </div>
   </div>
 </section>
 
