@@ -135,6 +135,14 @@
   .ch.done .no { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .ch.done .date::before { content: "✓ "; color: var(--b); }
 
+  /* tracks */
+  .tracks { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .track { display: flex; flex-direction: column; }
+  .track .tno { font-size: .75rem; font-weight: 800; letter-spacing: .12em; color: var(--b); margin-bottom: 10px; }
+  .track h3 { font-size: 1.4rem; }
+  .track ul { margin: 6px 0 18px 18px; color: var(--muted); font-size: .95rem; display: grid; gap: 6px; }
+  .track .who { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: .88rem; color: var(--text); }
+
   /* members */
   .member { text-align: center; }
   .avatar {
@@ -187,9 +195,9 @@
 </nav>
 
 <header class="hero wrap">
-  <div class="badge">📖 지금 읽는 책 · <b>핸즈온 LLM</b></div>
-  <h1>한 챕터씩,<br><span class="g">함께 BoostUp</span></h1>
-  <p>각자 고른 책을 읽고, 챕터마다 한 명이 세미나를 엽니다. 같은 책도, 다른 책도 좋아요.</p>
+  <div class="badge">📖 <b>책 스터디</b> · 🛠️ <b>프로젝트</b> 두 트랙 운영 중</div>
+  <h1>함께 읽고, 함께 만들고,<br><span class="g">함께 BoostUp</span></h1>
+  <p>책을 읽고 챕터마다 세미나를 여는 <b>책 스터디</b>, 함께 무언가를 만드는 <b>프로젝트</b>. 두 활동은 서로 별개로 진행됩니다.</p>
   <div class="btns">
     <a class="btn primary" href="https://github.com/IBS-BoostUp" target="_blank" rel="noopener">GitHub 바로가기</a>
     <a class="btn ghost" href="#books">세미나 일정 보기</a>
@@ -197,24 +205,41 @@
   </div>
   <div class="stats">
     <div class="stat"><b>∞</b><span>무기한 진행</span></div>
-    <div class="stat"><b>3명</b><span>스터디원</span></div>
-    <div class="stat"><b>1챕터 · 1명</b><span>세미나 방식</span></div>
+    <div class="stat"><b>4명</b><span>스터디원</span></div>
+    <div class="stat"><b>2개</b><span>독립 트랙</span></div>
   </div>
 </header>
 
 <section id="about" class="wrap reveal">
   <div class="eyebrow">About</div>
-  <h2>이렇게 공부해요</h2>
-  <div class="grid">
-    <div class="card"><div class="ic">📚</div><h3>책은 각자 자유롭게</h3><p>읽고 싶은 책을 각자 고릅니다. 같은 책을 함께 읽어도, 다른 책을 읽어도 좋아요.</p></div>
-    <div class="card"><div class="ic">🎤</div><h3>1챕터 1세미나</h3><p>한 챕터를 한 명이 맡아 정리하고 세미나로 발표합니다.</p></div>
-    <div class="card"><div class="ic">🧑‍🏫</div><h3>책별 발표자</h3><p>책마다 발표자를 한 명씩 정해 해당 책의 세미나를 이끕니다.</p></div>
-    <div class="card"><div class="ic">♾️</div><h3>끝없이 꾸준히</h3><p>기간 제한 없이, 한 권이 끝나면 다음 책으로 이어갑니다.</p></div>
+  <h2>두 개의 트랙이 따로 돌아가요</h2>
+  <div class="grid tracks">
+    <a class="card track" href="#books">
+      <div class="tno">TRACK 1</div>
+      <div class="ic">📚</div><h3>책 스터디</h3>
+      <ul>
+        <li>읽고 싶은 책을 각자 고릅니다. 같은 책도, 다른 책도 좋아요.</li>
+        <li>한 챕터를 한 명이 맡아 세미나로 발표합니다.</li>
+        <li>책마다 발표자를 정해 그 책의 세미나를 이끕니다.</li>
+        <li>기간 제한 없이, 한 권이 끝나면 다음 책으로.</li>
+      </ul>
+      <div class="who">박준수 · 송준섭 · 류재경</div>
+    </a>
+    <a class="card track" href="#projects">
+      <div class="tno">TRACK 2</div>
+      <div class="ic">🛠️</div><h3>프로젝트</h3>
+      <ul>
+        <li>책 스터디와는 별개로 운영합니다.</li>
+        <li>함께 주제를 정하고 직접 만들어 봅니다.</li>
+        <li>코드와 진행 기록은 GitHub에 남깁니다.</li>
+      </ul>
+      <div class="who">박준수 · 송준섭 · 류재경 · 이승훈</div>
+    </a>
   </div>
 </section>
 
 <section id="books" class="wrap reveal">
-  <div class="eyebrow">Books & Seminars</div>
+  <div class="eyebrow">Track 1 · Books & Seminars</div>
   <h2>지금 읽는 책</h2>
   <!-- 책이 늘어나면 <div class="book">...</div> 블록을 통째로 복사하세요. 슬라이드는 자동으로 늘어납니다.
        세미나를 마친 챕터는 class="ch done" 으로 바꾸면 진행률이 자동 계산됩니다. -->
@@ -285,14 +310,14 @@
 </section>
 
 <section id="projects" class="wrap reveal">
-  <div class="eyebrow">Projects</div>
+  <div class="eyebrow">Track 2 · Projects</div>
   <h2>함께 만드는 프로젝트</h2>
   <!-- 프로젝트가 생기면 아래 형식으로 카드를 추가하세요.
        <a class="card" href="https://github.com/IBS-BoostUp/저장소" target="_blank" rel="noopener">
          <div class="ic">🚀</div><h3>프로젝트 이름</h3><p>한 줄 설명</p>
        </a> -->
   <div class="grid projects">
-    <div class="card soon"><div class="ic">🛠️</div><h3>추후 진행 예정</h3><p>스터디에서 배운 내용으로 만들 프로젝트를 준비하고 있어요.</p></div>
+    <div class="card soon"><div class="ic">🛠️</div><h3>추후 진행 예정</h3><p>함께 만들 프로젝트를 준비하고 있어요.</p></div>
   </div>
 </section>
 
@@ -303,18 +328,23 @@
   <div class="grid">
     <div class="card member">
       <div class="avatar"><img src="https://github.com/parkjunsu3321.png" alt="parkjunsu3321 프로필"></div>
-      <h3>박준수</h3><div class="role">📖 핸즈온 LLM</div>
+      <h3>박준수</h3><div class="role">📖 핸즈온 LLM<br>🛠️ 프로젝트</div>
       <a class="gh" href="https://github.com/parkjunsu3321" target="_blank" rel="noopener">@parkjunsu3321</a>
     </div>
     <div class="card member">
       <div class="avatar"><img src="https://github.com/sjs9668.png" alt="sjs9668 프로필"></div>
-      <h3>송준섭</h3><div class="role">📖 언리얼 엔진 5 게임 AI 개발 가이드</div>
+      <h3>송준섭</h3><div class="role">📖 언리얼 엔진 5 게임 AI 개발 가이드<br>🛠️ 프로젝트</div>
       <a class="gh" href="https://github.com/sjs9668" target="_blank" rel="noopener">@sjs9668</a>
     </div>
     <div class="card member">
       <div class="avatar"><img src="https://github.com/RyuJae-kyung.png" alt="RyuJae-kyung 프로필"></div>
-      <h3>류재경</h3><div class="role">📖 핸즈온 LLM</div>
+      <h3>류재경</h3><div class="role">📖 핸즈온 LLM<br>🛠️ 프로젝트</div>
       <a class="gh" href="https://github.com/RyuJae-kyung" target="_blank" rel="noopener">@RyuJae-kyung</a>
+    </div>
+    <div class="card member">
+      <div class="avatar"><img src="https://github.com/seunghun-5945.png" alt="seunghun-5945 프로필"></div>
+      <h3>이승훈</h3><div class="role">🛠️ 프로젝트</div>
+      <a class="gh" href="https://github.com/seunghun-5945" target="_blank" rel="noopener">@seunghun-5945</a>
     </div>
   </div>
 </section>
@@ -323,6 +353,7 @@
   <div class="eyebrow">Rules</div>
   <h2>스터디 규칙</h2>
   <ol class="rules">
+    <li>책 스터디와 프로젝트는 별개로 운영되며, 원하는 트랙에 참여합니다.</li>
     <li>책은 각자 자유롭게 고르고, 같은 책이든 다른 책이든 상관없습니다.</li>
     <li>책마다 세미나 발표자를 한 명씩 정합니다.</li>
     <li>세미나는 한 번에 한 챕터, 발표자 한 명이 진행합니다.</li>
