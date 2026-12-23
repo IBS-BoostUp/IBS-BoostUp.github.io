@@ -95,6 +95,7 @@
 
   /* study */
   .study { border: 1px solid var(--line); border-radius: 24px; background: var(--card); padding: 28px; }
+  .study + .study { margin-top: 24px; }
   .study-head { margin-bottom: 28px; }
   .tag { display: inline-block; font-size: .75rem; font-weight: 700; color: var(--b); border: 1px solid rgba(34,211,238,.4); padding: 2px 10px; border-radius: 999px; }
   .study-head h3 { font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; margin: 6px 0 2px; }
@@ -159,7 +160,7 @@
     <a href="#" class="logo">IBS <span>BoostUp</span></a>
     <ul>
       <li><a href="#about">소개</a></li>
-      <li><a href="#study">컴퓨터 비전</a></li>
+      <li><a href="#study">주제 스터디</a></li>
       <li><a href="#projects">프로젝트</a></li>
       <li><a href="#members">멤버</a></li>
       <li><a href="#rules">규칙</a></li>
@@ -169,9 +170,9 @@
 </nav>
 
 <header class="hero wrap">
-  <div class="badge">👁️ <b>컴퓨터 비전 스터디</b> · 🛠️ <b>프로젝트</b> 두 트랙 운영 중</div>
+  <div class="badge">📚 <b>주제 스터디</b> · 🛠️ <b>프로젝트</b> 두 트랙 운영 중</div>
   <h1>함께 배우고, 함께 만들고,<br><span class="g">함께 BoostUp</span></h1>
-  <p>이미지 분류부터 차근차근 공부하는 <b>컴퓨터 비전 스터디</b>, 함께 무언가를 만드는 <b>프로젝트</b>. 두 활동은 서로 별개로 진행됩니다.</p>
+  <p>주제를 정해 차근차근 공부하는 <b>주제 스터디</b>, 함께 무언가를 만드는 <b>프로젝트</b>. 두 활동은 서로 별개로 진행됩니다.</p>
   <div class="btns">
     <a class="btn primary" href="https://github.com/IBS-BoostUp" target="_blank" rel="noopener">GitHub 바로가기</a>
     <a class="btn ghost" href="#study">스터디 자료 보기</a>
@@ -190,10 +191,10 @@
   <div class="grid tracks">
     <a class="card track" href="#study">
       <div class="tno">TRACK 1</div>
-      <div class="ic">👁️</div><h3>컴퓨터 비전 스터디</h3>
+      <div class="ic">📚</div><h3>주제 스터디</h3>
       <ul>
-        <li>OpenCV와 CNN 기초부터 이미지 분류까지 함께 공부합니다.</li>
-        <li>Kaggle 데이터로 모델을 직접 만들고 학습시켜 봅니다.</li>
+        <li>함께 주제를 정하고 기초부터 차근차근 공부합니다.</li>
+        <li>지금은 컴퓨터 비전을 공부하고 있습니다.</li>
         <li>정리 자료와 실습 코드는 GitHub에 남깁니다.</li>
       </ul>
       <div class="who">박준수 · 송준섭 · 류재경</div>
@@ -202,7 +203,7 @@
       <div class="tno">TRACK 2</div>
       <div class="ic">🛠️</div><h3>프로젝트</h3>
       <ul>
-        <li>컴퓨터 비전 스터디와는 별개로 운영합니다.</li>
+        <li>주제 스터디와는 별개로 운영합니다.</li>
         <li>함께 주제를 정하고 직접 만들어 봅니다.</li>
         <li>코드와 진행 기록은 GitHub에 남깁니다.</li>
       </ul>
@@ -212,9 +213,10 @@
 </section>
 
 <section id="study" class="wrap reveal">
-  <div class="eyebrow">Track 1 · Computer Vision</div>
-  <h2>지금 공부하는 주제</h2>
-  <!-- 주제가 늘어나면 아래 <li> 를 복사하고 Computer_Vision 저장소의 폴더 주소로 바꾸세요. -->
+  <div class="eyebrow">Track 1 · Topic Study</div>
+  <h2>주제별 스터디 자료</h2>
+  <!-- 새 주제: <div class="study"> 블록을 통째로 복사해 아래에 붙이고 제목·저장소 주소·목록을 바꾸세요.
+       같은 주제에 자료 추가: 그 블록 안의 <li> 를 복사하고 폴더 주소를 바꾸세요. -->
   <div class="study">
     <div class="study-head">
       <div class="tag">진행 중</div>
@@ -254,17 +256,17 @@
   <div class="grid">
     <div class="card member">
       <div class="avatar"><img src="https://github.com/parkjunsu3321.png" alt="parkjunsu3321 프로필"></div>
-      <h3>박준수</h3><div class="role">👁️ 컴퓨터 비전<br>🛠️ 프로젝트</div>
+      <h3>박준수</h3><div class="role">📚 주제 스터디<br>🛠️ 프로젝트</div>
       <a class="gh" href="https://github.com/parkjunsu3321" target="_blank" rel="noopener">@parkjunsu3321</a>
     </div>
     <div class="card member">
       <div class="avatar"><img src="https://github.com/sjs9668.png" alt="sjs9668 프로필"></div>
-      <h3>송준섭</h3><div class="role">👁️ 컴퓨터 비전<br>🛠️ 프로젝트</div>
+      <h3>송준섭</h3><div class="role">📚 주제 스터디<br>🛠️ 프로젝트</div>
       <a class="gh" href="https://github.com/sjs9668" target="_blank" rel="noopener">@sjs9668</a>
     </div>
     <div class="card member">
       <div class="avatar"><img src="https://github.com/RyuJae-kyung.png" alt="RyuJae-kyung 프로필"></div>
-      <h3>류재경</h3><div class="role">👁️ 컴퓨터 비전<br>🛠️ 프로젝트</div>
+      <h3>류재경</h3><div class="role">📚 주제 스터디<br>🛠️ 프로젝트</div>
       <a class="gh" href="https://github.com/RyuJae-kyung" target="_blank" rel="noopener">@RyuJae-kyung</a>
     </div>
     <div class="card member">
@@ -279,7 +281,7 @@
   <div class="eyebrow">Rules</div>
   <h2>스터디 규칙</h2>
   <ol class="rules">
-    <li>컴퓨터 비전 스터디와 프로젝트는 별개로 운영되며, 원하는 트랙에 참여합니다.</li>
+    <li>주제 스터디와 프로젝트는 별개로 운영되며, 원하는 트랙에 참여합니다.</li>
     <li>세미나는 한 번에 한 주제, 발표자 한 명이 진행합니다.</li>
     <li>발표 자료와 실습 코드는 GitHub에 남겨 함께 봅니다.</li>
     <li>모르는 건 부끄러운 게 아니라 질문할 기회입니다.</li>
