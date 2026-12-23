@@ -93,47 +93,22 @@
   .card.soon { border-style: dashed; }
   .grid.projects { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
 
-  /* books */
-  /* slider: 책을 가로로 늘어놓고 트랙을 옆으로 민다 (flex stretch → 모든 책 같은 높이) */
-  .slider { overflow: hidden; border-radius: 24px; }
-  .ring { display: flex; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
-  .book {
-    flex: 0 0 100%; cursor: pointer;
-    border: 1px solid var(--line); border-radius: 24px; background: var(--card); padding: 28px;
-  }
-  .book.soon { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; border-style: dashed; }
-  .soon .ic { font-size: 2.6rem; }
-  .soon h3 { font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; }
-  .soon p { color: var(--muted); }
-  .dots { display: flex; justify-content: center; gap: 8px; margin-top: 22px; }
-  .dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 999px; background: rgba(255,255,255,.2); cursor: pointer; transition: width .3s, background .3s; }
-  .dots button.on { width: 28px; background: var(--grad); }
-  .book-head { display: flex; gap: 28px; align-items: center; margin-bottom: 28px; }
-  .cover {
-    flex: none; width: 120px; height: 160px; border-radius: 10px 16px 16px 10px;
-    object-fit: cover; background: var(--grad);
-    box-shadow: 0 18px 40px rgba(124,92,255,.35);
-  }
-  .book-info { flex: 1; }
+  /* study */
+  .study { border: 1px solid var(--line); border-radius: 24px; background: var(--card); padding: 28px; }
+  .study-head { margin-bottom: 28px; }
   .tag { display: inline-block; font-size: .75rem; font-weight: 700; color: var(--b); border: 1px solid rgba(34,211,238,.4); padding: 2px 10px; border-radius: 999px; }
-  .book-info h3 { font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; margin: 6px 0 2px; }
-  .book-info p { color: var(--muted); font-size: .92rem; }
-  .presenter { margin-top: 10px; font-size: .92rem; color: var(--muted); }
-  .presenter b { color: var(--text); }
-  .progress { height: 8px; border-radius: 999px; background: rgba(255,255,255,.08); margin-top: 16px; overflow: hidden; }
-  .progress .bar { height: 100%; width: 0; background: var(--grad); border-radius: inherit; transition: width 1s; }
-  .pct { margin-top: 6px; font-size: .82rem; color: var(--muted); }
-  .chapters { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-content: start; gap: 10px; }
+  .study-head h3 { font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; margin: 6px 0 2px; }
+  .study-head p { color: var(--muted); font-size: .92rem; }
+  .study-head .repo { display: inline-block; margin-top: 10px; font-size: .92rem; color: var(--b); }
+  .chapters { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); align-content: start; gap: 10px; }
   .ch {
     display: flex; align-items: center; gap: 14px; padding: 14px 18px;
     border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.02); font-size: .95rem;
   }
   .ch .no { font-weight: 800; font-size: .85rem; color: var(--muted); min-width: 22px; }
-  .ch .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ch .date { font-size: .8rem; color: var(--muted); white-space: nowrap; }
-  .ch.done { border-color: rgba(124,92,255,.45); }
-  .ch.done .no { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .ch.done .date::before { content: "✓ "; color: var(--b); }
+  .ch .t { flex: 1; min-width: 0; }
+  .ch .go { font-size: .8rem; color: var(--b); white-space: nowrap; }
+  a.ch:hover { border-color: rgba(124,92,255,.5); }
 
   /* tracks */
   .tracks { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
@@ -151,7 +126,6 @@
   }
   .avatar img { width: 100%; height: 100%; border-radius: 50%; display: block; background: var(--bg); }
   .member { min-width: 0; }
-  .member .role span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .member .role { color: var(--muted); font-size: .88rem; }
   .member .gh { display: inline-block; margin-top: 10px; font-size: .85rem; color: var(--b); }
 
@@ -171,12 +145,11 @@
   /* reveal on scroll */
   .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
   .js .reveal.on { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .js .reveal, .ring { transition: none; } .js .reveal { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { transition: none; } .js .reveal { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
 
   @media (max-width: 640px) {
     nav ul { display: none; }
     .stats { grid-template-columns: 1fr; }
-    .book-head { flex-direction: column; align-items: flex-start; }
   }
 </style>
 </head>
@@ -187,7 +160,7 @@
     <a href="#" class="logo">IBS <span>BoostUp</span></a>
     <ul>
       <li><a href="#about">소개</a></li>
-      <li><a href="#books">책 & 세미나</a></li>
+      <li><a href="#study">컴퓨터 비전</a></li>
       <li><a href="#projects">프로젝트</a></li>
       <li><a href="#members">멤버</a></li>
       <li><a href="#rules">규칙</a></li>
@@ -197,12 +170,12 @@
 </nav>
 
 <header class="hero wrap">
-  <div class="badge">📖 <b>책 스터디</b> · 🛠️ <b>프로젝트</b> 두 트랙 운영 중</div>
-  <h1>함께 읽고, 함께 만들고,<br><span class="g">함께 BoostUp</span></h1>
-  <p>책을 읽고 챕터마다 세미나를 여는 <b>책 스터디</b>, 함께 무언가를 만드는 <b>프로젝트</b>. 두 활동은 서로 별개로 진행됩니다.</p>
+  <div class="badge">👁️ <b>컴퓨터 비전 스터디</b> · 🛠️ <b>프로젝트</b> 두 트랙 운영 중</div>
+  <h1>함께 배우고, 함께 만들고,<br><span class="g">함께 BoostUp</span></h1>
+  <p>이미지 분류부터 차근차근 공부하는 <b>컴퓨터 비전 스터디</b>, 함께 무언가를 만드는 <b>프로젝트</b>. 두 활동은 서로 별개로 진행됩니다.</p>
   <div class="btns">
     <a class="btn primary" href="https://github.com/IBS-BoostUp" target="_blank" rel="noopener">GitHub 바로가기</a>
-    <a class="btn ghost" href="#books">세미나 일정 보기</a>
+    <a class="btn ghost" href="#study">스터디 자료 보기</a>
     <a class="btn ghost" href="#projects">프로젝트 보기</a>
   </div>
   <div class="stats">
@@ -216,14 +189,13 @@
   <div class="eyebrow">About</div>
   <h2>두 개의 트랙이 따로 돌아가요</h2>
   <div class="grid tracks">
-    <a class="card track" href="#books">
+    <a class="card track" href="#study">
       <div class="tno">TRACK 1</div>
-      <div class="ic">📚</div><h3>책 스터디</h3>
+      <div class="ic">👁️</div><h3>컴퓨터 비전 스터디</h3>
       <ul>
-        <li>읽고 싶은 책을 각자 고릅니다. 같은 책도, 다른 책도 좋아요.</li>
-        <li>한 챕터를 한 명이 맡아 세미나로 발표합니다.</li>
-        <li>책마다 발표자를 정해 그 책의 세미나를 이끕니다.</li>
-        <li>기간 제한 없이, 한 권이 끝나면 다음 책으로.</li>
+        <li>OpenCV와 CNN 기초부터 이미지 분류까지 함께 공부합니다.</li>
+        <li>Kaggle 데이터로 모델을 직접 만들고 학습시켜 봅니다.</li>
+        <li>정리 자료와 실습 코드는 GitHub에 남깁니다.</li>
       </ul>
       <div class="who">박준수 · 송준섭 · 류재경</div>
     </a>
@@ -231,7 +203,7 @@
       <div class="tno">TRACK 2</div>
       <div class="ic">🛠️</div><h3>프로젝트</h3>
       <ul>
-        <li>책 스터디와는 별개로 운영합니다.</li>
+        <li>컴퓨터 비전 스터디와는 별개로 운영합니다.</li>
         <li>함께 주제를 정하고 직접 만들어 봅니다.</li>
         <li>코드와 진행 기록은 GitHub에 남깁니다.</li>
       </ul>
@@ -240,46 +212,24 @@
   </div>
 </section>
 
-<section id="books" class="wrap reveal">
-  <div class="eyebrow">Track 1 · Books & Seminars</div>
-  <h2>지금 읽는 책</h2>
-  <!-- 책이 늘어나면 <div class="book">...</div> 블록을 통째로 복사하세요. 슬라이드는 자동으로 늘어납니다.
-       세미나를 마친 챕터는 class="ch done" 으로 바꾸면 진행률이 자동 계산됩니다. -->
-  <div class="slider"><div class="ring">
-  <div class="book">
-    <div class="book-head">
-      <img class="cover" src="https://tensorflow.blog/wp-content/uploads/2024/12/eb8ba4ec9ab4eba19ceb939c.jpeg?w=640" alt="핸즈온 LLM 표지">
-      <div class="book-info">
-        <div class="tag">진행 중</div>
-        <h3>핸즈온 LLM</h3>
-        <p>제이 알아마르, 마르턴 흐루텐도르스트 · 한빛미디어</p>
-        <div class="presenter">🎤 세미나 발표자 · <b>박준수, 류재경</b></div>
-        <div class="progress"><div class="bar"></div></div>
-        <div class="pct"></div>
-      </div>
+<section id="study" class="wrap reveal">
+  <div class="eyebrow">Track 1 · Computer Vision</div>
+  <h2>지금 공부하는 주제</h2>
+  <!-- 주제가 늘어나면 아래 <li> 를 복사하고 Computer_Vision 저장소의 폴더 주소로 바꾸세요. -->
+  <div class="study">
+    <div class="study-head">
+      <div class="tag">진행 중</div>
+      <h3>이미지 분류</h3>
+      <p>이미지가 숫자로 표현되는 원리부터 CNN으로 사진을 분류하기까지.</p>
+      <a class="repo" href="https://github.com/IBS-BoostUp/Computer_Vision" target="_blank" rel="noopener">GitHub 저장소 →</a>
     </div>
     <ol class="chapters">
-      <li class="ch"><span class="no">01</span><span class="t" title="대규모 언어 모델 소개">대규모 언어 모델 소개</span><span class="date">일정 미정</span></li>
-      <li class="ch"><span class="no">02</span><span class="t" title="토큰과 임베딩">토큰과 임베딩</span><span class="date">일정 미정</span></li>
-      <li class="ch"><span class="no">03</span><span class="t" title="LLM 내부 살펴보기">LLM 내부 살펴보기</span><span class="date">일정 미정</span></li>
-      <li class="ch"><span class="no">04</span><span class="t" title="텍스트 분류">텍스트 분류</span><span class="date">일정 미정</span></li>
-      <li class="ch"><span class="no">05</span><span class="t" title="텍스트 클러스터링과 토픽 모델링">텍스트 클러스터링과 토픽 모델링</span><span class="date">일정 미정</span></li>
-      <li class="ch"><span class="no">06</span><span class="t" title="프롬프트 엔지니어링">프롬프트 엔지니어링</span><span class="date">일정 미정</span></li>
-      <li class="ch"><span class="no">07</span><span class="t" title="고급 텍스트 생성 기법과 도구">고급 텍스트 생성 기법과 도구</span><span class="date">일정 미정</span></li>
-      <li class="ch"><span class="no">08</span><span class="t" title="시맨틱 검색과 RAG">시맨틱 검색과 RAG</span><span class="date">일정 미정</span></li>
-      <li class="ch"><span class="no">09</span><span class="t" title="멀티모달 LLM">멀티모달 LLM</span><span class="date">일정 미정</span></li>
-      <li class="ch"><span class="no">10</span><span class="t" title="텍스트 임베딩 모델 만들기">텍스트 임베딩 모델 만들기</span><span class="date">일정 미정</span></li>
-      <li class="ch"><span class="no">11</span><span class="t" title="분류를 위한 표현 모델 미세 튜닝">분류를 위한 표현 모델 미세 튜닝</span><span class="date">일정 미정</span></li>
-      <li class="ch"><span class="no">12</span><span class="t" title="생성 모델 미세 튜닝">생성 모델 미세 튜닝</span><span class="date">일정 미정</span></li>
+      <li><a class="ch" href="https://github.com/IBS-BoostUp/Computer_Vision/tree/main/Image%20Classcification/00.OpenCV%20%26%20Image" target="_blank" rel="noopener"><span class="no">00</span><span class="t">OpenCV와 이미지 인식</span><span class="go">자료 보기 →</span></a></li>
+      <li><a class="ch" href="https://github.com/IBS-BoostUp/Computer_Vision/tree/main/Image%20Classcification/01.What%20is%20CNN" target="_blank" rel="noopener"><span class="no">01</span><span class="t">CNN이란?</span><span class="go">자료 보기 →</span></a></li>
+      <li><a class="ch" href="https://github.com/IBS-BoostUp/Computer_Vision/tree/main/Image%20Classcification/02.MNIST" target="_blank" rel="noopener"><span class="no">02</span><span class="t">MNIST 숫자 분류</span><span class="go">자료 보기 →</span></a></li>
+      <li><a class="ch" href="https://github.com/IBS-BoostUp/Computer_Vision/tree/main/Image%20Classcification/03.Cat%20and%20Dog%20Classcification" target="_blank" rel="noopener"><span class="no">03</span><span class="t">개와 고양이 분류</span><span class="go">자료 보기 →</span></a></li>
     </ol>
   </div>
-  <div class="book soon">
-    <div class="ic">📚</div>
-    <h3>추후 진행 예정</h3>
-    <p>다음에 함께 읽을 책을 고르는 중이에요.</p>
-  </div>
-  </div></div>
-  <div class="dots"></div>
 </section>
 
 <section id="projects" class="wrap reveal">
@@ -306,17 +256,17 @@
   <div class="grid">
     <div class="card member">
       <div class="avatar"><img src="https://github.com/parkjunsu3321.png" alt="parkjunsu3321 프로필"></div>
-      <h3>박준수</h3><div class="role">📖 핸즈온 LLM<br>🛠️ 프로젝트</div>
+      <h3>박준수</h3><div class="role">👁️ 컴퓨터 비전<br>🛠️ 프로젝트</div>
       <a class="gh" href="https://github.com/parkjunsu3321" target="_blank" rel="noopener">@parkjunsu3321</a>
     </div>
     <div class="card member">
       <div class="avatar"><img src="https://github.com/sjs9668.png" alt="sjs9668 프로필"></div>
-      <h3>송준섭</h3><div class="role"><span title="언리얼 엔진 5 게임 AI 개발 가이드">📖 언리얼 엔진 5 게임 AI 개발 가이드</span><span>🛠️ 프로젝트</span></div>
+      <h3>송준섭</h3><div class="role">👁️ 컴퓨터 비전<br>🛠️ 프로젝트</div>
       <a class="gh" href="https://github.com/sjs9668" target="_blank" rel="noopener">@sjs9668</a>
     </div>
     <div class="card member">
       <div class="avatar"><img src="https://github.com/RyuJae-kyung.png" alt="RyuJae-kyung 프로필"></div>
-      <h3>류재경</h3><div class="role">📖 핸즈온 LLM<br>🛠️ 프로젝트</div>
+      <h3>류재경</h3><div class="role">👁️ 컴퓨터 비전<br>🛠️ 프로젝트</div>
       <a class="gh" href="https://github.com/RyuJae-kyung" target="_blank" rel="noopener">@RyuJae-kyung</a>
     </div>
     <div class="card member">
@@ -331,11 +281,9 @@
   <div class="eyebrow">Rules</div>
   <h2>스터디 규칙</h2>
   <ol class="rules">
-    <li>책 스터디와 프로젝트는 별개로 운영되며, 원하는 트랙에 참여합니다.</li>
-    <li>책은 각자 자유롭게 고르고, 같은 책이든 다른 책이든 상관없습니다.</li>
-    <li>책마다 세미나 발표자를 한 명씩 정합니다.</li>
-    <li>세미나는 한 번에 한 챕터, 발표자 한 명이 진행합니다.</li>
-    <li>발표 자료와 정리 내용은 GitHub에 남겨 함께 봅니다.</li>
+    <li>컴퓨터 비전 스터디와 프로젝트는 별개로 운영되며, 원하는 트랙에 참여합니다.</li>
+    <li>세미나는 한 번에 한 주제, 발표자 한 명이 진행합니다.</li>
+    <li>발표 자료와 실습 코드는 GitHub에 남겨 함께 봅니다.</li>
     <li>모르는 건 부끄러운 게 아니라 질문할 기회입니다.</li>
   </ol>
 </section>
@@ -348,36 +296,6 @@
   document.documentElement.classList.add('js');
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('on')), { threshold: .15 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-  document.querySelectorAll('.book:not(.soon)').forEach(b => {
-    const all = b.querySelectorAll('.ch').length, done = b.querySelectorAll('.ch.done').length;
-    b.querySelector('.bar').style.width = (all ? done / all * 100 : 0) + '%';
-    b.querySelector('.pct').textContent = `${done} / ${all} 챕터 완료`;
-  });
-
-  // book slider: 책의 오른쪽 절반을 누르면 다음 책, 왼쪽 절반은 이전 책 (끝에서는 반대쪽 끝으로)
-  const ring = document.querySelector('.ring'), n = ring.children.length;
-  let cur = 0;
-  const dots = document.querySelector('.dots');
-  for (let i = 0; i < n; i++) {
-    const d = document.createElement('button');
-    d.setAttribute('aria-label', `${i + 1}번째 슬라이드`);
-    d.onclick = () => go(i);
-    dots.append(d);
-  }
-  const go = i => {
-    cur = (i + n) % n;
-    ring.style.transform = `translateX(${-cur * 100}%)`;
-    [...dots.children].forEach((d, j) => d.classList.toggle('on', j === cur));
-  };
-  ring.addEventListener('click', e => {
-    const r = ring.parentElement.getBoundingClientRect();
-    go(cur + (e.clientX < r.left + r.width / 2 ? -1 : 1));
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft') go(cur - 1);
-    if (e.key === 'ArrowRight') go(cur + 1);
-  });
-  go(0);
 </script>
 </body>
 </html>
